@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ДИП — атмосферная кальянная в Кропоткине на Красной улице, 168/1. Ароматные миксы, чай, уют. Бронируйте стол онлайн.">
+<title>ДИП — состояние после заката</title>
+<link rel="icon" href="/favicon.ico/дипng.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise"></div>
+<div class="cursor"><span></span></div>
+<canvas id="smoke"></canvas>
+
+<div id="ageModal" class="modal">
+  <div class="age-card">
+    <div class="eyebrow">18+ / DIP</div>
+    <div class="age-logo">ДИП</div>
+    <p>Сайт и заведение предназначены только для совершеннолетних гостей.</p>
+    <div class="age-actions">
+      <button id="ageYesBtn" class="btn btn-fill">Мне есть 18</button>
+      <button id="ageNoBtn" class="btn btn-ghost">Нет</button>
+    </div>
+    <label class="remember"><input type="checkbox" id="dontAskAgainCheckbox"> Запомнить выбор</label>
+  </div>
+</div>
+
+<div id="itemModal" class="modal">
+  <div class="detail-card">
+    <button class="close" id="itemClose">×</button>
+    <div class="eyebrow" id="modalCategory"></div>
+    <h2 id="modalItemName">Название</h2>
+    <div class="modal-price" id="modalItemPrice"></div>
+    <div class="detail-label">СОСТАВ</div>
+    <p id="modalItemComposition"></p>
+    <p class="muted" id="modalItemDesc"></p>
+  </div>
+</div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-word">ДИП</div>
+  <div class="preloader-line"><span></span></div>
+  <div class="preloader-meta">KROPOTKIN / 168—1</div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#top" data-magnetic>ДИП<span>.</span></a>
+  <nav>
+    <a href="#menu">Меню</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Как добраться</a>
+  </nav>
+  <a href="#booking" class="book-pill" data-magnetic>Забронировать <span>↗</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-image-wrap">
+    <img class="hero-image" src="https://avatars.mds.yandex.net/get-altay/14185024/2a000001941925734eb98261248330c551d2/XXXL" alt="Интерьер ДИП">
+    <div class="hero-vignette"></div>
+  </div>
+  <div class="hero-copy">
+    <div class="eyebrow">КРОПОТКИН · КРАСНАЯ 168/1</div>
+    <h1>Место,<br><i>где вечер</i><br>становится глубже.</h1>
+    <p>ДИП — не просто кальянная. Это состояние: полумрак, дым, чай и разговоры, которые не хочется заканчивать.</p>
+    <div class="hero-actions">
+      <a class="btn btn-fill" href="#booking" data-magnetic>Забронировать стол <span>↗</span></a>
+      <a class="text-link" href="#menu">Смотреть меню ↓</a>
+    </div>
+  </div>
+  <div class="hero-side">17:00 — 00:00<br><span>ЕЖЕДНЕВНО</span></div>
+  <div class="hero-index">01 / 09</div>
+</section>
+
+<section class="statement reveal" id="about">
+  <div class="section-no">02</div>
+  <div>
+    <div class="eyebrow">СОСТОЯНИЕ</div>
+    <h2>Тише.<br><em>Глубже.</em><br>Ближе.</h2>
+  </div>
+  <p>Уютный полумрак, приглушённый свет, комфортные зоны для отдыха. Большой выбор ароматных миксов, чайная карта и авторские лимонады. Здесь внимание к каждой детали.</p>
+</section>
+
+<section class="gallery reveal">
+  <div class="gallery-main media-card tilt">
+    <img src="https://avatars.mds.yandex.net/get-altay/19876101/2a0000019b6140feb2f1da048375cad4f29b/XXXL" alt="ДИП интерьер">
+    <span>02 / 04</span>
+  </div>
+  <div class="gallery-small media-card tilt">
+    <img src="https://avatars.mds.yandex.net/get-altay/15285359/2a00000193fd7f74f0211baaa065ed0f89fa/XXXL" alt="ДИП коктейли">
+    <span>03 / 04</span>
+  </div>
+  <div class="gallery-copy">
+    <div class="eyebrow">ВНУТРИ</div>
+    <p>Своя энергетика.<br>Ортодоксальный подход<br>к кальянам и чаю.</p>
+  </div>
+</section>
+
+<section class="menu-section reveal" id="menu">
+  <div class="section-head">
+    <div><div class="eyebrow">03 / MENU</div><h2>Меню</h2></div>
+    <div class="menu-search"><span>⌕</span><input id="searchInput" placeholder="Найти вкус, чай или лимонад"></div>
+  </div>
+  <div class="category-nav" id="categoryNav"></div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<section class="quote reveal">
+  <div class="quote-mark">“</div>
+  <blockquote>Хороший вечер не заканчивается.<br><em>Он просто становится тише.</em></blockquote>
+  <div class="quote-line"></div>
+</section>
+
+<section class="reviews reveal" id="reviews">
+  <div class="section-head">
+    <div><div class="eyebrow">07 / GUESTS</div><h2>Гости говорят</h2></div>
+    <div class="rating"><strong>4,5</strong><span>★ ★ ★ ★ ☆<br>Яндекс.Карты</span></div>
+  </div>
+  <div class="reviews-grid" id="reviewsContainer"></div>
+  <a class="text-link" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/deep/126677960348/reviews/">Все отзывы на Яндекс.Картах ↗</a>
+</section>
+
+<section class="booking reveal" id="booking">
+  <div class="booking-art">
+    <img src="https://avatars.mds.yandex.net/get-altay/6550540/2a00000190033b7467aa842830aa42f1ffc9/XXXL" alt="Атмосфера ДИП">
+    <div class="booking-art-text">STAY<br>LONGER</div>
+  </div>
+  <div class="booking-form-wrap">
+    <div class="eyebrow">08 / RESERVE</div>
+    <h2>Оставь стол.<br><em>Остальное — нам.</em></h2>
+    <div class="form-row"><label>Дата<input type="date" id="bookDate"></label><label>Время<input type="text" id="bookTime" placeholder="20:00"></label></div>
+    <label>Гостей<input type="number" id="bookGuests" min="1" max="20" placeholder="2"></label>
+    <div class="captcha"><span id="captchaQuestion">5 + 3 = ?</span><input type="number" id="captchaInput" placeholder="?"><button id="refreshCaptcha">↻</button></div>
+    <label class="consent"><input type="checkbox" id="agreeCheckbox"> Я принимаю условия обработки данных</label>
+    <button class="btn btn-fill wide" id="sendToTelegramBtn">Отправить заявку в Telegram ↗</button>
+    <div id="bookingMessage" class="form-message"></div>
+  </div>
+</section>
+
+<section class="contacts reveal" id="contacts">
+  <div class="contacts-top"><div><div class="eyebrow">09 / FIND US</div><h2>Как<br><em>добраться.</em></h2></div><div class="address">г. Кропоткин,<br>Красная ул., 168/1</div></div>
+  <div class="directions">
+    <div class="direction-photo media-card tilt"><img src="https://sun9-82.userapi.com/s/v1/ig2/HA5X3Ztq0WaPcdgytb7wfC2t2LuV_-0MG5eYkM0hyf3ti7tSFFXqoZeG-AsmFBpUyrd2lzv7AtMTRtUpi_1R_yXy.jpg?quality=95&as=32x36,48x53,72x80,108x120,160x178,240x267,360x401,480x534,540x601,640x712,720x801,1080x1202&from=bu&u=XtJdTsWzU1fJINNhaPY0pg_bnANSggXImHYQHOqYUlE&cs=1080x0" alt="Как добраться до ДИП"></div>
+    <div class="direction-list">
+      <div><b>01</b><p>Ориентир — здание с вывеской «ДИП» на фасаде. Ищите нас за <strong>клумбой с цветочными часами</strong>.</p></div>
+      <div><b>02</b><p>Рядом находится остановка <strong>«Ворошилова»</strong> — от неё буквально 1 минута пешком.</p></div>
+      <div><b>03</b><p>Если возникнут сложности — напишите менеджеру. Поможем.</p></div>
+      <a class="btn btn-outline" href="https://yandex.ru/maps/?text=Красная%20ул.%20168%2F1%20Кропоткин" target="_blank" rel="noopener" data-magnetic>Открыть маршрут ↗</a>
+    </div>
+  </div>
+  <div class="map"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8d4a5f6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5&source=constructor&mode=search&text=Красная%20ул.%20168%2F1%20Кропоткин&z=17" loading="lazy"></iframe></div>
+</section>
+
+<footer>
+  <div class="footer-logo">ДИП<span>.</span></div>
+  <div class="footer-meta"><a href="tel:+79292728595">8 (928) 272-85-95</a><a href="https://t.me/deep_hookah" target="_blank" rel="noopener">@deep_hookah</a><span>ЕЖЕДНЕВНО 17:00 — 00:00</span></div>
+  <div class="footer-bottom"><span>Кальянная / чайная / состояние</span><span>Кропоткин · 168/1</span></div>
+</footer>
+</main>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
